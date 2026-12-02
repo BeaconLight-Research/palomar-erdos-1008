@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1008: C_4-Free Subgraphs (Folkman Counterexample, m^(3/4) Disproof, and m^(1/2) Lower Bound)"
+  description: >-
+    A self-contained Lean 4 / Mathlib formalization of all three variant theorems for
+    Erdős Problem 1008 on large C_4-free subgraphs of graphs with m edges:
+    (1) Folkman's counterexample K_{n, n^2}, proving it has n^3 edges and every subgraph with
+    strictly more than n^2 + C(n, 2) edges contains a copy of C_4 (by double-counting pairs of
+    left-side neighbors via pairwise disjoint 2-element subsets);
+    (2) disproof of the original Bollobás–Erdős Tihany conjecture asking for >> m^(3/4) edges
+    in a C_4-free subgraph, deduced immediately from Folkman's counterexample with n = m^4; and
+    (3) Erdős's (1971) elementary >> m^(1/2) lower bound, proved with explicit constant c = 1/2
+    by taking either a star of degree >= sqrt(m) or a maximal matching (every vertex of degree <= 1).
+    All three statements match FormalConjectures/ErdosProblems/1008.lean in
+    google-deepmind/formal-conjectures verbatim.
+  authors:
+    - "Drew Garman"
+  license: "MIT"
+  responsible_maintainers:
+    - "Drew Garman"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C38"]
+
+sources:
+  - title: "Some unsolved problems in graph theory and combinatorial analysis"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Combinatorial Mathematics and its Applications (Proc. Conf., Oxford, 1969) (1971), 97-109"
+    relationship: "formalizes"
+    note: "Formalizes Folkman's K_{n,n^2} counterexample, the disproof of the m^(3/4) conjecture, and the elementary m^(1/2) lower bound."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 1008 (Formal Conjectures variants three_quarters, folkman, lower_bound)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    id: "https://www.erdosproblems.com/1008"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1008.lean"
+    relationship: "adapts"
+    note: "Uses Mathlib SimpleGraph definitions directly so Challenge.lean depends exclusively on Mathlib."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves all three variant theorems in FormalConjectures/ErdosProblems/1008.lean
+    (Erdos1008.erdos_1008.variants.folkman, Erdos1008.erdos_1008.variants.three_quarters,
+    and Erdos1008.erdos_1008.variants.lower_bound) completely with zero sorries and only
+    standard Lean axioms [propext, Classical.choice, Quot.sound]. The main m^(2/3) theorem
+    (erdos_1008, Conlon–Fox–Sudakov) is already proved externally and is outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4 kernel and Mathlib"
+  notes: >-
+    Theorem signatures were audited character-for-character against upstream
+    FormalConjectures/ErdosProblems/1008.lean; all proofs are machine-checked by Lean's kernel.
+
+fidelity:
+  divergences: >-
+    None. All three theorem signatures and all underlying Mathlib types
+    (SimpleGraph, completeBipartiteGraph, cycleGraph, SimpleGraph.Free, SimpleGraph.Copy,
+    Set.ncard) match upstream FormalConjectures/ErdosProblems/1008.lean verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Drew Garman"
+  notes: >-
+    Verified exact statement correspondence against FormalConjectures/ErdosProblems/1008.lean,
+    confirmed zero warnings/errors under lake --wfail build Solution, verified EXACT_TYPE_MATCH
+    between Challenge and Solution, and verified #print axioms reports only
+    [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "Erdos1008"
+  statements:
+    - source: "Folkman / FormalConjectures 1008.lean variants.folkman"
+      lean: "Erdos1008.erdos_1008.variants.folkman"
+      module: "Erdos1008.Folkman"
+      status: "proved"
+      note: "Exact match to upstream signature; proved by double-counting 2-element neighbor subsets."
+    - source: "Bollobás–Erdős / Folkman / FormalConjectures 1008.lean variants.three_quarters"
+      lean: "Erdos1008.erdos_1008.variants.three_quarters"
+      module: "Erdos1008.Folkman"
+      status: "proved"
+      note: "Exact match to upstream signature; deduced from Folkman's counterexample at n = m^4."
+    - source: "Erdős (1971) / FormalConjectures 1008.lean variants.lower_bound"
+      lean: "Erdos1008.erdos_1008.variants.lower_bound"
+      module: "Erdos1008.LowerBound"
+      status: "proved"
+      note: "Exact match to upstream signature; proved with explicit constant c = 1/2 via star vs maximal matching."
+
+acknowledgements: "Built with Lean 4 and Mathlib."
