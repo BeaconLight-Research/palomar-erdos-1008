@@ -1,3 +1,13 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+Modifications Copyright 2026 Drew Garman / BeaconLight Research.
+
+The theorem statements `Erdos1008.erdos_1008.variants.three_quarters`,
+`Erdos1008.erdos_1008.variants.folkman`, and `Erdos1008.erdos_1008.variants.lower_bound`
+are reproduced from `google-deepmind/formal-conjectures`
+(`FormalConjectures/ErdosProblems/1008.lean`, commit `d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af`,
+Apache-2.0). All other material in this repository is licensed under the MIT License; see LICENSE.
+-/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -13,7 +23,8 @@ This challenge module states the exact variants
 `Erdos1008.erdos_1008.variants.three_quarters`,
 `Erdos1008.erdos_1008.variants.folkman`, and
 `Erdos1008.erdos_1008.variants.lower_bound`
-from `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/1008.lean`),
+from `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/1008.lean`,
+commit `d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af`),
 depending exclusively on Mathlib for self-contained Palomar auditing.
 
 *References:*
